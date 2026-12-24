@@ -1,6 +1,8 @@
+<div align="center">
+
 # TimeSigma
 
-**面向时序异常检测的可审计 Research Agent**  
+**面向时序异常检测的可审计 Research Agent**<br>
 **An Auditable Research Agent for Time-Series Anomaly Detection**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776ab)](https://www.python.org/)
@@ -8,6 +10,8 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-ee4c2c)](https://pytorch.org/)
 [![EasyTSAD](https://img.shields.io/badge/EasyTSAD-e7be923-2ea44f)](https://github.com/CSTCloudOps/EasyTSAD)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+
+</div>
 
 本仓库是 TimeSigma 的 GymTS 交接版本：提供 Core12 检测器的完整执行链、历史科学与研究证据资产，以及可复现的研究、三 Schema 交付和排行榜入口。
 
@@ -34,27 +38,11 @@ TimeSigma 把完整 Pipeline 的选择做成一个**可审计的研究 Agent**�
 
 ## 系统结构
 
-```text
-┌──────────────────────────────────────────────────────────────┐
-│ Pi / TypeScript                                              │
-│ 模型交互 · Agent 循环 · 会话 · 工具调用 · 上下文管理           │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ JSONL 工具桥
-┌───────────────────────────▼──────────────────────────────────┐
-│ TimeSigma / Python                                           │
-│ Catalog · Profile · Research Memory · Pipeline 语义           │
-│ 候选预览 · 单维度实验准入 · Delivery 规划与封闭协议            │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ EasyTSAD BaseMethod / TSADController
-┌───────────────────────────▼──────────────────────────────────┐
-│ EasyTSAD                                                     │
-│ 原生训练 / 验证 / 选模 · 三 Schema 划分与成员 · 官方八指标     │
-└───────────────────────────┬──────────────────────────────────┘
-                            │
-       Artifact + ComponentEvidence / ResearchStepEvidence
-```
+<p align="center">
+<img src="docs/assets/architecture.svg" width="820" alt="TimeSigma 三层系统结构">
+</p>
 
-Pi 负责通用 Agent 能力；TimeSigma 负责任务语义、证据和策略约束；EasyTSAD 是唯一的训练与评价底座。具体模型、字段和不变量见 [docs/architecture.md](docs/architecture.md)。
+Pi 负责通用 Agent 能力；TimeSigma 负责任务语义、证据和策略约束；EasyTSAD 是唯一的训练与评价底座。TimeSigma 不直接读取测试标签，所有展示与排行榜均由 Evidence 派生。具体模型、字段和不变量见 [docs/architecture.md](docs/architecture.md)。
 
 ## 核心设计
 
@@ -78,6 +66,22 @@ Core12 在 AIOPS 三 Schema 上的官方 point-wise F1 PA（本地评价 macro�
 V1 与公开快照比较时的本地名次分别为 4/18、3/18、1/18；这是 published-snapshot 比较，不是官方榜单提交。扩充算法池后 NAIVE 与 ALL_IN_ONE 反而下降，审计确认文件链、score 绑定、评估与展示均一致，下降主要来自两条曲线由 AR 改选 AE。后续诊断没有找到稳定优于简单参考规则的迁移信号，于是把问题收窄为**无目标反馈下一次性规划的证据利用与风险校准**。这部分负结果和诊断过程保留在完整研究仓库中。
 
 完整的八项指标、逐曲线结果和成本记录见 [Core12 三 Schema 排行榜](docs/demo/historical-Core12-Leaderboard-3Schema.html)；V1 系统设计与六方法结果见 [V1 研究与架构报告](docs/demo/TimeSigma_V1_Research_Dossier.html)。HTML 报告可克隆后离线打开。
+
+### 案例：AIOPS ZERO_SHOT 一次性交付
+
+![AIOPS ZERO_SHOT 排行榜](docs/assets/aiops-zero-shot-leaderboard.png)
+
+ZERO_SHOT 是当前交付效果最好的 Schema。Agent 只读取冻结的只读 Memory 和 15 个训练成员的 train 段 Profile，在没有任何检测器执行前封闭唯一计划：
+
+| 项目 | 内容 |
+|---|---|
+| Planning Unit | 完整数据集，一个共享计划；15 个训练成员 / 14 个 held-out 成员 |
+| 唯一 Pipeline | AR · z-score · diff 0 · `p = 8` |
+| 分支 / Ensemble | 1 个 detector 分支 / 无 |
+| Point-wise F1 PA | 0.947973 |
+| 本地比较表 | 第 1 / 22 行（18 行有完整数值）；公开最佳 LSTMADalpha 为 0.9109，Δ +0.0371 |
+
+14 条 held-out 曲线共享同一套冻结模型和分数，官方八项指标全部由这组分数计算，没有按指标拼接不同 Pipeline。页面明确标注 Local / Unofficial：这是本地评价与冻结公开快照的比较，不是官方榜单提交；ZERO_SHOT 只评价 14 条 held-out 曲线，也不与其他 Schema 的原始分数直接比较。
 
 ## 快速开始
 

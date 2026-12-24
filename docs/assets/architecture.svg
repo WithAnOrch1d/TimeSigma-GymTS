@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="610" viewBox="0 0 980 610" role="img" aria-label="TimeSigma architecture">
+  <defs>
+    <style>
+      .title { font: 700 20px "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #12365f; }
+      .subtitle { font: 600 15px "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #2c4a6b; }
+      .body { font: 400 16px "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #2c4a6b; }
+      .label { font: 400 13px "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #6b7f96; }
+      .pill { font: 600 15px "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #1e5a94; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7a9bbd"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="610" rx="14" fill="#f4f8fc"/>
+  <rect x="120" y="28" width="740" height="104" rx="12" fill="#ffffff" stroke="#9fb8d3" stroke-width="2"/>
+  <text x="150" y="63" class="title">Pi / TypeScript</text>
+  <text x="150" y="94" class="body">模型交互 · Agent 循环 · 会话 · 工具调用 · 上下文管理</text>
+  <text x="150" y="119" class="label">通用 Agent 能力；不理解任务语义与证据权威性</text>
+
+  <line x1="490" y1="132" x2="490" y2="184" stroke="#7a9bbd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="506" y="164" class="label">JSONL 工具桥</text>
+
+  <rect x="120" y="190" width="740" height="128" rx="12" fill="#ffffff" stroke="#9fb8d3" stroke-width="2"/>
+  <text x="150" y="225" class="title">TimeSigma / Python</text>
+  <text x="150" y="256" class="body">Catalog · Profile · Research Memory · Pipeline 语义</text>
+  <text x="150" y="282" class="body">候选预览 · 单维度实验准入 · Delivery 规划与封闭协议</text>
+  <text x="150" y="306" class="label">任务语义、证据与策略约束</text>
+
+  <line x1="490" y1="318" x2="490" y2="370" stroke="#7a9bbd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="506" y="350" class="label">EasyTSAD BaseMethod / TSADController</text>
+
+  <rect x="120" y="376" width="740" height="112" rx="12" fill="#ffffff" stroke="#9fb8d3" stroke-width="2"/>
+  <text x="150" y="411" class="title">EasyTSAD</text>
+  <text x="150" y="442" class="body">原生训练 / 验证 / 选模 · 三 Schema 划分与成员</text>
+  <text x="150" y="468" class="body">官方八项指标 Evaluator（唯一读取测试标签的环节）</text>
+
+  <line x1="490" y1="488" x2="490" y2="532" stroke="#7a9bbd" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="538" width="620" height="48" rx="24" fill="#e4f0fc" stroke="#7fb0df" stroke-width="2"/>
+  <text x="490" y="568" text-anchor="middle" class="pill">Artifact + ComponentEvidence / ResearchStepEvidence</text>
+</svg>
