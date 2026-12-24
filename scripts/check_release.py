@@ -9,8 +9,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = ('.gitignore', '.python-version', 'README.md', 'pyproject.toml', 'uv.lock')
-TREES = ('timesigma', 'third_party', 'examples', 'experiments', 'scripts', 'tests', 'docs/demo',
+ROOT_FILES = ('.gitignore', '.python-version', 'LICENSE', 'README.md', 'pyproject.toml', 'uv.lock')
+TREES = ('timesigma', 'third_party', 'examples', 'experiments', 'scripts', 'tests', 'docs',
          'pi-host/src', 'pi-host/test')
 PI_FILES = ('package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.build.json', '.env.example')
 EXCLUDE = {'__pycache__', '.pytest_cache', 'upstreams'}
