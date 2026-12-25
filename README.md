@@ -51,7 +51,11 @@ Pi 负责通用 Agent 能力；TimeSigma 负责任务语义、证据和策略约
 两条路径共享同一套三层结构：上方是受控的非 AIOPS 开发研究闭环，下方是 AIOPS 一次性规划与统一评价。
 
 <p align="center">
-<img src="docs/assets/time-sigma-workflows.png" width="900" alt="TimeSigma Workflow：非 AIOPS 开发研究与 AIOPS 正式交付">
+<img src="docs/assets/workflow-development.svg" width="900" alt="TimeSigma Workflow：非 AIOPS 开发研究">
+</p>
+
+<p align="center">
+<img src="docs/assets/workflow-aiops.svg" width="900" alt="TimeSigma Workflow：AIOPS 正式交付">
 </p>
 
 ## 核心设计

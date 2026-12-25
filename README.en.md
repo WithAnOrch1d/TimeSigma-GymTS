@@ -50,7 +50,11 @@ Pi provides generic agent capabilities; TimeSigma owns task semantics, evidence,
 Both paths share the same three-layer structure. The upper diagram shows the controlled non-AIOPS development loop; the lower diagram shows one-shot AIOPS planning and unified evaluation.
 
 <p align="center">
-<img src="docs/assets/time-sigma-workflows.png" width="900" alt="TimeSigma Workflow: non-AIOPS development research and formal AIOPS delivery">
+<img src="docs/assets/workflow-development.svg" width="900" alt="TimeSigma Workflow: non-AIOPS development research">
+</p>
+
+<p align="center">
+<img src="docs/assets/workflow-aiops.svg" width="900" alt="TimeSigma Workflow: formal AIOPS delivery">
 </p>
 
 ## Core Design
