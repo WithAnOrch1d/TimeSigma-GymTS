@@ -40,7 +40,8 @@ Test labels are never exposed to the LLM; every historical conclusion, configura
 ## System Architecture
 
 <p align="center">
-<img src="docs/assets/architecture.svg" width="820" alt="TimeSigma three-layer system architecture">
+<img src="docs/assets/architecture.svg" width="820" alt="TimeSigma three-layer system architecture"><br>
+<sub>Figure 1: The three layers — Pi, TimeSigma, and EasyTSAD</sub>
 </p>
 
 Pi provides generic agent capabilities; TimeSigma owns task semantics, evidence, and policy constraints; EasyTSAD is the single training and evaluation substrate. TimeSigma never reads test labels directly, and all displays and leaderboards are derived from Evidence. For the detailed model, fields, and invariants, see [docs/architecture.md](docs/architecture.md).
@@ -50,11 +51,13 @@ Pi provides generic agent capabilities; TimeSigma owns task semantics, evidence,
 Both paths share the same three-layer structure. The upper diagram shows the controlled non-AIOPS development loop; the lower diagram shows one-shot AIOPS planning and unified evaluation.
 
 <p align="center">
-<img src="docs/assets/workflow-development.svg" width="900" alt="TimeSigma Workflow: non-AIOPS development research">
+<img src="docs/assets/workflow-development.svg" width="900" alt="TimeSigma Workflow: non-AIOPS development research"><br>
+<sub>Figure 2: Non-AIOPS development research loop</sub>
 </p>
 
 <p align="center">
-<img src="docs/assets/workflow-aiops.svg" width="900" alt="TimeSigma Workflow: formal AIOPS delivery">
+<img src="docs/assets/workflow-aiops.svg" width="900" alt="TimeSigma Workflow: formal AIOPS delivery"><br>
+<sub>Figure 3: AIOPS one-shot planning and unified evaluation</sub>
 </p>
 
 ## Core Design
@@ -82,7 +85,10 @@ See the [Core12 three-schema leaderboard](docs/demo/historical-Core12-Leaderboar
 
 ### Case Study: AIOPS ZERO_SHOT One-Shot Delivery
 
-![AIOPS ZERO_SHOT leaderboard](docs/assets/aiops-zero-shot-leaderboard.png)
+<p align="center">
+<img src="docs/assets/aiops-zero-shot-leaderboard.png" width="960" alt="AIOPS ZERO_SHOT leaderboard"><br>
+<sub>Figure 4: AIOPS ZERO_SHOT comparison leaderboard (local evaluation against a frozen published snapshot)</sub>
+</p>
 
 ZERO_SHOT is the best-performing schema in the current delivery. The agent reads only frozen, read-only Memory and train-side Profiles of the 15 training members, then closes the sole plan before any detector executes:
 
@@ -95,6 +101,22 @@ ZERO_SHOT is the best-performing schema in the current delivery. The agent reads
 | Local comparison table | Rank 1 / 22 rows (18 rows with complete values); best published LSTMADalpha is 0.9109, Δ +0.0371 |
 
 The 14 held-out curves share the same set of frozen models and scores, and all eight official metrics are computed from this set of scores; there is no splicing of different Pipelines by metric.
+
+### Execution Process and LLM Usage
+
+ZERO_SHOT planning takes only 10 provider calls before the plan is closed and the detector runs:
+
+| Metric | Value |
+|---|---:|
+| Provider calls | 10 turns |
+| Total tokens | 297,316 |
+| Planning wall time | 215.3 s (about 3.6 min) |
+| Tool calls | 14 calls: `delivery_context` 1, `memory_search` 7, `memory_read` 3, `capability_lookup` 1, `delivery_preview` 1, `delivery_freeze` 1 |
+| Cited evidence | 4 unique Evidence records |
+| Invalid plans | 0 |
+| Model | `deepseek-v4-pro` (profile `deepseek`, reasoning `max`) |
+
+The call path builds the delivery context, searches and reads historical Memory, checks capability configuration, previews a candidate Pipeline, and finally freezes the sole plan. All 14 held-out curves share that one plan, and the detector executes once. All figures come from the frozen Core12 three-schema leaderboard data.
 
 ## Quick Start
 

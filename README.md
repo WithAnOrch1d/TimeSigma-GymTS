@@ -41,7 +41,8 @@ TimeSigma 把完整 Pipeline 的选择做成一个**可审计的研究 Agent**�
 ## 系统结构
 
 <p align="center">
-<img src="docs/assets/architecture.svg" width="820" alt="TimeSigma 三层系统结构">
+<img src="docs/assets/architecture.svg" width="820" alt="TimeSigma 三层系统结构"><br>
+<sub>图 1：Pi、TimeSigma 与 EasyTSAD 的三层分工</sub>
 </p>
 
 Pi 负责通用 Agent 能力；TimeSigma 负责任务语义、证据和策略约束；EasyTSAD 是唯一的训练与评价底座。TimeSigma 不直接读取测试标签，所有展示与排行榜均由 Evidence 派生。具体模型、字段和不变量见 [docs/architecture.md](docs/architecture.md)。
@@ -51,11 +52,13 @@ Pi 负责通用 Agent 能力；TimeSigma 负责任务语义、证据和策略约
 两条路径共享同一套三层结构：上方是受控的非 AIOPS 开发研究闭环，下方是 AIOPS 一次性规划与统一评价。
 
 <p align="center">
-<img src="docs/assets/workflow-development.svg" width="900" alt="TimeSigma Workflow：非 AIOPS 开发研究">
+<img src="docs/assets/workflow-development.svg" width="900" alt="TimeSigma Workflow：非 AIOPS 开发研究"><br>
+<sub>图 2：非 AIOPS 开发研究闭环</sub>
 </p>
 
 <p align="center">
-<img src="docs/assets/workflow-aiops.svg" width="900" alt="TimeSigma Workflow：AIOPS 正式交付">
+<img src="docs/assets/workflow-aiops.svg" width="900" alt="TimeSigma Workflow：AIOPS 正式交付"><br>
+<sub>图 3：AIOPS 一次性规划与统一评价</sub>
 </p>
 
 ## 核心设计
@@ -83,7 +86,10 @@ V1 与公开快照比较时的本地名次分别为 4/18、3/18、1/18；这是 
 
 ### 案例：AIOPS ZERO_SHOT 一次性交付
 
-![AIOPS ZERO_SHOT 排行榜](docs/assets/aiops-zero-shot-leaderboard.png)
+<p align="center">
+<img src="docs/assets/aiops-zero-shot-leaderboard.png" width="960" alt="AIOPS ZERO_SHOT 排行榜"><br>
+<sub>图 4：AIOPS ZERO_SHOT 对比排行（本地评价与冻结公开快照比较）</sub>
+</p>
 
 ZERO_SHOT 是当前交付效果最好的 Schema。Agent 只读取冻结的只读 Memory 和 15 个训练成员的 train 段 Profile，在没有任何检测器执行前封闭唯一计划：
 
@@ -96,6 +102,22 @@ ZERO_SHOT 是当前交付效果最好的 Schema。Agent 只读取冻结的只读
 | 本地比较表 | 第 1 / 22 行（18 行有完整数值）；公开最佳 LSTMADalpha 为 0.9109，Δ +0.0371 |
 
 14 条 held-out 曲线共享同一套冻结模型和分数，官方八项指标全部由这组分数计算，没有按指标拼接不同 Pipeline。
+
+### 执行过程与 LLM 用量
+
+ZERO_SHOT 规划阶段只发生 10 轮 Provider 调用，随后封闭计划并执行检测器：
+
+| 指标 | 数值 |
+|---|---:|
+| Provider 调用 | 10 轮 |
+| 累计 Token | 297,316 |
+| 规划耗时 | 215.3 s（约 3.6 min） |
+| 工具调用 | 14 次：`delivery_context` 1、`memory_search` 7、`memory_read` 3、`capability_lookup` 1、`delivery_preview` 1、`delivery_freeze` 1 |
+| 引用 Evidence | 4 条唯一 Evidence |
+| 无效计划 | 0 |
+| 模型 | `deepseek-v4-pro`（profile `deepseek`，reasoning `max`） |
+
+调用链路的构成是：先建立交付上下文，再检索并读取历史 Memory、核对能力配置，生成并预览候选 Pipeline，最后冻结唯一计划；14 条 held-out 曲线共享这一个计划，检测器只执行 1 次。以上数据均来自 Core12 三 Schema 排行榜的冻结记录。
 
 ## 快速开始
 
