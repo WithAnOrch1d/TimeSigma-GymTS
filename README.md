@@ -2,7 +2,7 @@
 
 # TimeSigma
 
-**面向时序异常检测的可审计 Research Agent**<br>
+**面向时序异常检测的可审计研究智能体**<br>
 **An Auditable Research Agent for Time-Series Anomaly Detection**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776ab)](https://www.python.org/)
@@ -10,6 +10,8 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-ee4c2c)](https://pytorch.org/)
 [![EasyTSAD](https://img.shields.io/badge/EasyTSAD-e7be923-2ea44f)](https://github.com/CSTCloudOps/EasyTSAD)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+
+<p><b>简体中文</b> | <a href="README.en.md">English</a></p>
 
 </div>
 
@@ -43,6 +45,14 @@ TimeSigma 把完整 Pipeline 的选择做成一个**可审计的研究 Agent**�
 </p>
 
 Pi 负责通用 Agent 能力；TimeSigma 负责任务语义、证据和策略约束；EasyTSAD 是唯一的训练与评价底座。TimeSigma 不直接读取测试标签，所有展示与排行榜均由 Evidence 派生。具体模型、字段和不变量见 [docs/architecture.md](docs/architecture.md)。
+
+### 研究流程
+
+两条路径共享同一套三层结构：上方是受控的非 AIOPS 开发研究闭环，下方是 AIOPS 一次性规划与统一评价。
+
+<p align="center">
+<img src="docs/assets/time-sigma-workflows.png" width="900" alt="TimeSigma Workflow：非 AIOPS 开发研究与 AIOPS 正式交付">
+</p>
 
 ## 核心设计
 
@@ -81,7 +91,7 @@ ZERO_SHOT 是当前交付效果最好的 Schema。Agent 只读取冻结的只读
 | Point-wise F1 PA | 0.947973 |
 | 本地比较表 | 第 1 / 22 行（18 行有完整数值）；公开最佳 LSTMADalpha 为 0.9109，Δ +0.0371 |
 
-14 条 held-out 曲线共享同一套冻结模型和分数，官方八项指标全部由这组分数计算，没有按指标拼接不同 Pipeline。页面明确标注 Local / Unofficial：这是本地评价与冻结公开快照的比较，不是官方榜单提交；ZERO_SHOT 只评价 14 条 held-out 曲线，也不与其他 Schema 的原始分数直接比较。
+14 条 held-out 曲线共享同一套冻结模型和分数，官方八项指标全部由这组分数计算，没有按指标拼接不同 Pipeline。
 
 ## 快速开始
 
